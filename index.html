@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistema Experto — Metodologías de Desarrollo</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-inner">
+    <div class="logo">
+      <span class="logo-mark">ED</span>
+      <span class="logo-text">ExpertDev <span class="badge">Prolog</span></span>
+    </div>
+    <button class="theme-toggle" id="themeToggle" title="Cambiar tema">Oscuro</button>
+  </div>
+</header>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1 class="hero-title">Motor de Inferencia Experto</h1>
+    <p class="hero-sub">
+      Recomendación de metodología basada en reglas, hechos y pesos de compatibilidad.
+    </p>
+  </section>
+
+  <!-- FORM CARD -->
+  <div class="card form-card">
+    <h2 class="card-title">Parámetros del proyecto</h2>
+    <form id="expertForm">
+
+      <div class="field-grid">
+
+        <!-- Tamaño del equipo -->
+        <div class="field">
+          <label class="field-label">Tamaño del equipo</label>
+          <div class="radio-group">
+            <label class="radio-pill">
+              <input type="radio" name="tamaño" value="pequeño" checked />
+              <span>Pequeño</span>
+            </label>
+            <label class="radio-pill">
+              <input type="radio" name="tamaño" value="mediano" />
+              <span>Mediano</span>
+            </label>
+            <label class="radio-pill">
+              <input type="radio" name="tamaño" value="grande" />
+              <span>Grande</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Requisitos cambiantes -->
+        <div class="field">
+          <label class="field-label">¿Requisitos cambian frecuentemente?</label>
+          <div class="radio-group">
+            <label class="radio-pill">
+              <input type="radio" name="requisitos" value="si" checked />
+              <span>Sí</span>
+            </label>
+            <label class="radio-pill">
+              <input type="radio" name="requisitos" value="no" />
+              <span>No</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Cliente activo -->
+        <div class="field">
+          <label class="field-label">¿El cliente participa constantemente?</label>
+          <div class="radio-group">
+            <label class="radio-pill">
+              <input type="radio" name="cliente" value="si" checked />
+              <span>Sí</span>
+            </label>
+            <label class="radio-pill">
+              <input type="radio" name="cliente" value="no" />
+              <span>No</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Documentación -->
+        <div class="field">
+          <label class="field-label">Nivel de documentación requerida</label>
+          <div class="radio-group">
+            <label class="radio-pill">
+              <input type="radio" name="doc" value="baja" checked />
+              <span>Baja</span>
+            </label>
+            <label class="radio-pill">
+              <input type="radio" name="doc" value="media" />
+              <span>Media</span>
+            </label>
+            <label class="radio-pill">
+              <input type="radio" name="doc" value="alta" />
+              <span>Alta</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Entrega rápida -->
+        <div class="field">
+          <label class="field-label">¿El tiempo de entrega es corto?</label>
+          <div class="radio-group">
+            <label class="radio-pill">
+              <input type="radio" name="entrega" value="si" checked />
+              <span>Sí</span>
+            </label>
+            <label class="radio-pill">
+              <input type="radio" name="entrega" value="no" />
+              <span>No</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Experiencia -->
+        <div class="field">
+          <label class="field-label">¿El equipo tiene experiencia?</label>
+          <div class="radio-group">
+            <label class="radio-pill">
+              <input type="radio" name="exp" value="si" checked />
+              <span>Sí</span>
+            </label>
+            <label class="radio-pill">
+              <input type="radio" name="exp" value="no" />
+              <span>No</span>
+            </label>
+          </div>
+        </div>
+
+      </div><!-- /field-grid -->
+
+      <button type="submit" class="btn-submit" id="submitBtn">
+        <span class="btn-icon" aria-hidden="true"></span>
+        Ejecutar consulta
+      </button>
+
+    </form>
+  </div><!-- /form-card -->
+
+  <!-- LOADING -->
+  <div class="loader-wrap" id="loader" hidden>
+    <div class="loader-ring"></div>
+    <p>Ejecutando reglas en Prolog...</p>
+  </div>
+
+  <!-- RESULTS -->
+  <section id="results" hidden>
+
+    <div class="results-layout">
+      <div class="results-main">
+        <!-- Mejor metodología -->
+        <div class="card winner-card" id="winnerCard">
+          <div class="winner-badge">Metodología recomendada</div>
+          <h2 class="winner-name" id="winnerName">—</h2>
+          <div class="winner-pct" id="winnerPct">—</div>
+        </div>
+
+        <!-- Todas las metodologías -->
+        <div class="card">
+          <h2 class="card-title">Compatibilidad por metodología</h2>
+          <div id="metodCards" class="metod-grid"></div>
+        </div>
+      </div>
+
+      <!-- Proceso ejecutado -->
+      <aside class="card process-card" id="processCard" aria-live="polite">
+        <div class="process-kicker">Traza de ejecución</div>
+        <h2 class="process-title">Código ejecutado por el sistema experto</h2>
+
+        <div class="process-result">
+          <span class="process-result-icon" id="processIcon">RUN</span>
+          <div>
+            <strong id="processWinnerName">—</strong>
+            <span id="processWinnerPct">—</span>
+          </div>
+        </div>
+
+        <div class="code-trace" id="codeTrace"></div>
+      </aside>
+    </div>
+
+    <!-- Razones -->
+    <div class="card" id="razonesCard">
+      <h2 class="card-title">Criterios que activaron la recomendación</h2>
+      <p class="razon-intro">
+        El motor de inferencia Prolog evaluó los siguientes criterios que determinaron la recomendación:
+      </p>
+      <ul class="razones-list" id="razonesList"></ul>
+    </div>
+
+  </section>
+
+</main>
+
+<footer class="footer">
+  Motor de Inferencia · SWI-Prolog + REST JSON · © 2026
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
