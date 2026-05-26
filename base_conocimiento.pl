@@ -1,70 +1,133 @@
 :- module(base_conocimiento,
-    [ metodologias/1,
+    [ configuraciones/1,
+      componente/3,
       peso/3,
       peso_maximo/2,
-      hecho_tamaño/2,
-      hecho_requisitos/2,
-      hecho_cliente/2,
-      hecho_doc/2,
-      hecho_entrega/2,
-      hecho_exp/2
+      hecho_presupuesto/2,
+      hecho_uso/2,
+      hecho_resolucion/2,
+      hecho_multitarea/2,
+      hecho_almacenamiento/2,
+      hecho_actualizacion/2
     ]).
 
 :- use_module(library(lists)).
 
-% Base de conocimiento: pesos por metodología y criterio.
-% peso(Metodologia, Criterio, Peso).
+% Base de conocimiento del asesor de hardware.
+% Cada peso indica que una configuracion gana puntos cuando el hecho
+% observado en la consulta coincide con sus condiciones ideales.
 
-metodologias([scrum, kanban, xp, cascada]).
+configuraciones([
+    oficina_basica,
+    oficina_productiva,
+    gaming_1080p,
+    gaming_1440p,
+    diseno_creativo,
+    workstation_4k
+]).
 
-peso(scrum,    requisitos_cambiantes,      25).
-peso(scrum,    cliente_activo,             20).
-peso(scrum,    equipo_pequeño,             15).
-peso(scrum,    entrega_rapida,             20).
-peso(scrum,    equipo_experimentado,       10).
-peso(scrum,    documentacion_baja,         10).
+% Componentes recomendados por configuracion.
+% componente(Configuracion, Tipo, Valor).
 
-peso(kanban,   requisitos_cambiantes,      30).
-peso(kanban,   entrega_rapida,             15).
-peso(kanban,   cliente_activo,             10).
-peso(kanban,   equipo_grande,              20).
-peso(kanban,   documentacion_baja,         15).
-peso(kanban,   equipo_experimentado,       10).
+componente(oficina_basica, procesador, 'Intel Core i3-13100').
+componente(oficina_basica, ram,        '16 GB DDR4').
+componente(oficina_basica, gpu,        'Gráficos integrados Intel UHD 730').
+componente(oficina_basica, placa_base, 'B760M DDR4').
 
-peso(xp,       equipo_experimentado,       30).
-peso(xp,       requisitos_cambiantes,      25).
-peso(xp,       cliente_activo,             25).
-peso(xp,       equipo_pequeño,             10).
-peso(xp,       entrega_rapida,             10).
+componente(oficina_productiva, procesador, 'AMD Ryzen 5 5600G').
+componente(oficina_productiva, ram,        '16 GB DDR4').
+componente(oficina_productiva, gpu,        'Gráficos integrados Radeon Vega').
+componente(oficina_productiva, placa_base, 'B550M').
 
-peso(cascada,  requisitos_estables,        35).
-peso(cascada,  documentacion_alta,         30).
-peso(cascada,  cliente_inactivo,           15).
-peso(cascada,  equipo_grande,              10).
-peso(cascada,  equipo_experimentado,       10).
+componente(gaming_1080p, procesador, 'AMD Ryzen 5 5600').
+componente(gaming_1080p, ram,        '16 GB DDR4 3200 MHz').
+componente(gaming_1080p, gpu,        'NVIDIA GeForce RTX 4060 8 GB').
+componente(gaming_1080p, placa_base, 'B550M').
 
-peso_maximo(Metodologia, Max) :-
-    findall(Peso, peso(Metodologia, _, Peso), Pesos),
+componente(gaming_1440p, procesador, 'AMD Ryzen 5 7600').
+componente(gaming_1440p, ram,        '32 GB DDR5 5600 MHz').
+componente(gaming_1440p, gpu,        'NVIDIA GeForce RTX 4070 Super 12 GB').
+componente(gaming_1440p, placa_base, 'B650').
+
+componente(diseno_creativo, procesador, 'Intel Core i7-13700').
+componente(diseno_creativo, ram,        '32 GB DDR5').
+componente(diseno_creativo, gpu,        'NVIDIA GeForce RTX 4060 Ti 16 GB').
+componente(diseno_creativo, placa_base, 'B760 DDR5').
+
+componente(workstation_4k, procesador, 'AMD Ryzen 9 7900X').
+componente(workstation_4k, ram,        '64 GB DDR5').
+componente(workstation_4k, gpu,        'NVIDIA GeForce RTX 4080 Super 16 GB').
+componente(workstation_4k, placa_base, 'X670E').
+
+% Reglas de ponderacion.
+% peso(Configuracion, Criterio, Peso).
+
+peso(oficina_basica, presupuesto_bajo,        30).
+peso(oficina_basica, uso_oficina,             30).
+peso(oficina_basica, resolucion_1080p,        10).
+peso(oficina_basica, multitarea_ligera,       15).
+peso(oficina_basica, almacenamiento_basico,   10).
+peso(oficina_basica, actualizacion_no,         5).
+
+peso(oficina_productiva, presupuesto_medio,        20).
+peso(oficina_productiva, uso_oficina,              25).
+peso(oficina_productiva, resolucion_1080p,         10).
+peso(oficina_productiva, multitarea_media,         20).
+peso(oficina_productiva, almacenamiento_rapido,    15).
+peso(oficina_productiva, actualizacion_si,         10).
+
+peso(gaming_1080p, presupuesto_medio,        20).
+peso(gaming_1080p, uso_gaming,               30).
+peso(gaming_1080p, resolucion_1080p,         20).
+peso(gaming_1080p, multitarea_media,         10).
+peso(gaming_1080p, almacenamiento_rapido,    10).
+peso(gaming_1080p, actualizacion_si,         10).
+
+peso(gaming_1440p, presupuesto_alto,         20).
+peso(gaming_1440p, uso_gaming,               30).
+peso(gaming_1440p, resolucion_1440p,         20).
+peso(gaming_1440p, multitarea_alta,          10).
+peso(gaming_1440p, almacenamiento_rapido,    10).
+peso(gaming_1440p, actualizacion_si,         10).
+
+peso(diseno_creativo, presupuesto_alto,       15).
+peso(diseno_creativo, uso_diseno,             30).
+peso(diseno_creativo, resolucion_1440p,       15).
+peso(diseno_creativo, resolucion_4k,          10).
+peso(diseno_creativo, multitarea_alta,        20).
+peso(diseno_creativo, almacenamiento_rapido,  10).
+
+peso(workstation_4k, presupuesto_alto,        15).
+peso(workstation_4k, uso_diseno,              25).
+peso(workstation_4k, resolucion_4k,           25).
+peso(workstation_4k, multitarea_alta,         20).
+peso(workstation_4k, almacenamiento_rapido,   10).
+peso(workstation_4k, actualizacion_si,         5).
+
+peso_maximo(Configuracion, Max) :-
+    findall(Peso, peso(Configuracion, _, Peso), Pesos),
     sumlist(Pesos, Max).
 
 % Traduccion de parametros de entrada a hechos internos.
 
-hecho_tamaño(pequeño, equipo_pequeño).
-hecho_tamaño(mediano, equipo_mediano).
-hecho_tamaño(grande,  equipo_grande).
+hecho_presupuesto(bajo,  presupuesto_bajo).
+hecho_presupuesto(medio, presupuesto_medio).
+hecho_presupuesto(alto,  presupuesto_alto).
 
-hecho_requisitos(si, requisitos_cambiantes).
-hecho_requisitos(no, requisitos_estables).
+hecho_uso(oficina, uso_oficina).
+hecho_uso(gaming,  uso_gaming).
+hecho_uso(diseno,  uso_diseno).
 
-hecho_cliente(si, cliente_activo).
-hecho_cliente(no, cliente_inactivo).
+hecho_resolucion('1080p', resolucion_1080p).
+hecho_resolucion('1440p', resolucion_1440p).
+hecho_resolucion('4k',    resolucion_4k).
 
-hecho_doc(alta,  documentacion_alta).
-hecho_doc(media, documentacion_media).
-hecho_doc(baja,  documentacion_baja).
+hecho_multitarea(ligera, multitarea_ligera).
+hecho_multitarea(media,  multitarea_media).
+hecho_multitarea(alta,   multitarea_alta).
 
-hecho_entrega(si, entrega_rapida).
-hecho_entrega(no, entrega_larga).
+hecho_almacenamiento(basico, almacenamiento_basico).
+hecho_almacenamiento(rapido, almacenamiento_rapido).
 
-hecho_exp(si, equipo_experimentado).
-hecho_exp(no, equipo_novato).
+hecho_actualizacion(si, actualizacion_si).
+hecho_actualizacion(no, actualizacion_no).

@@ -1,114 +1,78 @@
 'use strict';
 
-// ============================================================
-//  CONFIGURACIÓN
-// ============================================================
 const DEFAULT_API_PORT = '8090';
 const API_URL = window.location.protocol === 'file:'
   ? `http://localhost:${DEFAULT_API_PORT}/recomendar`
   : `${window.location.origin}/recomendar`;
 
-const METOD_MARKS = {
-  scrum:   'SC',
-  kanban:  'KB',
-  xp:      'XP',
-  cascada: 'CS',
+const CONFIG_MARKS = {
+  oficina_basica: 'OB',
+  oficina_productiva: 'OP',
+  gaming_1080p: 'G1',
+  gaming_1440p: 'G2',
+  diseno_creativo: 'DC',
+  workstation_4k: 'W4',
 };
 
-const METOD_LABELS = {
-  scrum:   'Scrum',
-  kanban:  'Kanban',
-  xp:      'XP',
-  cascada: 'Cascada',
+const CONFIG_LABELS = {
+  oficina_basica: 'Oficina básica',
+  oficina_productiva: 'Oficina productiva',
+  gaming_1080p: 'Gaming 1080p',
+  gaming_1440p: 'Gaming 1440p',
+  diseno_creativo: 'Diseño creativo',
+  workstation_4k: 'Workstation 4K',
 };
 
 const CRITERIO_ES = {
-  requisitos_cambiantes:  'Requisitos cambiantes',
-  requisitos_estables:    'Requisitos estables',
-  cliente_activo:         'Cliente participa activamente',
-  cliente_inactivo:       'Cliente con baja participación',
-  equipo_pequeño:         'Equipo pequeño',
-  equipo_mediano:         'Equipo mediano',
-  equipo_grande:          'Equipo grande',
-  documentacion_alta:     'Documentación alta requerida',
-  documentacion_media:    'Documentación media',
-  documentacion_baja:     'Documentación baja',
-  entrega_rapida:         'Entrega rápida requerida',
-  entrega_larga:          'Entrega sin urgencia',
-  equipo_experimentado:   'Equipo con experiencia',
-  equipo_novato:          'Equipo sin experiencia previa',
-};
-
-const FIELD_LABELS = {
-  'tamaño':   'Tamaño del equipo',
-  requisitos: 'Requisitos',
-  cliente:    'Participación del cliente',
-  doc:        'Documentación',
-  entrega:    'Tiempo de entrega',
-  exp:        'Experiencia del equipo',
-};
-
-const INPUT_LABELS = {
-  'tamaño': {
-    pequeño: 'equipo pequeño',
-    mediano: 'equipo mediano',
-    grande:  'equipo grande',
-  },
-  requisitos: {
-    si: 'cambian frecuentemente',
-    no: 'son estables',
-  },
-  cliente: {
-    si: 'cliente activo',
-    no: 'cliente poco activo',
-  },
-  doc: {
-    baja:  'documentación baja',
-    media: 'documentación media',
-    alta:  'documentación alta',
-  },
-  entrega: {
-    si: 'entrega rápida',
-    no: 'entrega sin urgencia',
-  },
-  exp: {
-    si: 'equipo con experiencia',
-    no: 'equipo novato',
-  },
+  presupuesto_bajo: 'Presupuesto bajo',
+  presupuesto_medio: 'Presupuesto medio',
+  presupuesto_alto: 'Presupuesto alto',
+  uso_oficina: 'Uso principal de oficina',
+  uso_gaming: 'Uso principal para gaming',
+  uso_diseno: 'Uso principal para diseño',
+  resolucion_1080p: 'Resolución objetivo 1080p',
+  resolucion_1440p: 'Resolución objetivo 1440p',
+  resolucion_4k: 'Resolución objetivo 4K',
+  multitarea_ligera: 'Multitarea ligera',
+  multitarea_media: 'Multitarea media',
+  multitarea_alta: 'Multitarea alta',
+  almacenamiento_basico: 'Almacenamiento básico',
+  almacenamiento_rapido: 'Almacenamiento rápido',
+  actualizacion_si: 'Interés en actualizar componentes',
+  actualizacion_no: 'No se prioriza actualización futura',
 };
 
 const INPUT_TO_FACT = {
-  'tamaño': {
-    pequeño: 'equipo_pequeño',
-    mediano: 'equipo_mediano',
-    grande:  'equipo_grande',
+  presupuesto: {
+    bajo: 'presupuesto_bajo',
+    medio: 'presupuesto_medio',
+    alto: 'presupuesto_alto',
   },
-  requisitos: {
-    si: 'requisitos_cambiantes',
-    no: 'requisitos_estables',
+  uso: {
+    oficina: 'uso_oficina',
+    gaming: 'uso_gaming',
+    diseno: 'uso_diseno',
   },
-  cliente: {
-    si: 'cliente_activo',
-    no: 'cliente_inactivo',
+  resolucion: {
+    '1080p': 'resolucion_1080p',
+    '1440p': 'resolucion_1440p',
+    '4k': 'resolucion_4k',
   },
-  doc: {
-    baja:  'documentacion_baja',
-    media: 'documentacion_media',
-    alta:  'documentacion_alta',
+  multitarea: {
+    ligera: 'multitarea_ligera',
+    media: 'multitarea_media',
+    alta: 'multitarea_alta',
   },
-  entrega: {
-    si: 'entrega_rapida',
-    no: 'entrega_larga',
+  almacenamiento: {
+    basico: 'almacenamiento_basico',
+    rapido: 'almacenamiento_rapido',
   },
-  exp: {
-    si: 'equipo_experimentado',
-    no: 'equipo_novato',
+  actualizacion: {
+    si: 'actualizacion_si',
+    no: 'actualizacion_no',
   },
 };
 
-// ============================================================
-//  TEMA (oscuro / claro)
-// ============================================================
 const themeToggle = document.getElementById('themeToggle');
 let darkMode = true;
 
@@ -118,20 +82,17 @@ themeToggle.addEventListener('click', () => {
   themeToggle.textContent = darkMode ? 'Oscuro' : 'Claro';
 });
 
-// ============================================================
-//  SUBMIT → llamada real a la API Prolog
-// ============================================================
 document.getElementById('expertForm').addEventListener('submit', async (e) => {
   e.preventDefault();
 
   const form = e.target;
   const inputs = {
-    'tamaño':     formVal(form, 'tamaño'),
-    requisitos:   formVal(form, 'requisitos'),
-    cliente:      formVal(form, 'cliente'),
-    doc:          formVal(form, 'doc'),
-    entrega:      formVal(form, 'entrega'),
-    exp:          formVal(form, 'exp'),
+    presupuesto: formVal(form, 'presupuesto'),
+    uso: formVal(form, 'uso'),
+    resolucion: formVal(form, 'resolucion'),
+    multitarea: formVal(form, 'multitarea'),
+    almacenamiento: formVal(form, 'almacenamiento'),
+    actualizacion: formVal(form, 'actualizacion'),
   };
   const params = new URLSearchParams(inputs);
 
@@ -139,7 +100,7 @@ document.getElementById('expertForm').addEventListener('submit', async (e) => {
   hideResults();
 
   try {
-    const res  = await fetch(`${API_URL}?${params}`);
+    const res = await fetch(`${API_URL}?${params}`);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     renderResults(data, inputs);
@@ -150,15 +111,12 @@ document.getElementById('expertForm').addEventListener('submit', async (e) => {
   }
 });
 
-// ============================================================
-//  HELPERS
-// ============================================================
 function formVal(form, name) {
   return form.querySelector(`[name="${name}"]:checked`)?.value ?? '';
 }
 
 function setLoading(on) {
-  document.getElementById('loader').hidden  = !on;
+  document.getElementById('loader').hidden = !on;
   document.getElementById('submitBtn').disabled = on;
 }
 
@@ -166,52 +124,45 @@ function hideResults() {
   document.getElementById('results').hidden = true;
 }
 
-// ============================================================
-//  RENDER
-// ============================================================
-function renderResults(data, inputs) {
-  // Mejor metodología
-  const mejor    = data.mejor;
-  const mejorObj = data.resultados.find(r => r.metodologia === mejor);
+function renderResults(data) {
+  const mejor = data.mejor;
+  const mejorObj = data.resultados.find(r => r.configuracion === mejor);
   const mejorPct = mejorObj?.porcentaje ?? 0;
+  const componentes = data.componentes ?? mejorObj?.componentes ?? {};
 
-  document.getElementById('winnerName').textContent = methodLabel(mejor);
-  document.getElementById('winnerPct').textContent  = `${mejorPct}% de compatibilidad`;
+  document.getElementById('winnerName').textContent = configLabel(mejor);
+  document.getElementById('winnerPct').textContent = `${mejorPct}% de compatibilidad`;
+  renderComponentSummary(componentes);
 
-  // Colorear winner card según pct
-  const wc = document.getElementById('winnerCard');
-  wc.style.setProperty('--winner-color',
-    mejorPct >= 70 ? 'var(--green)' : mejorPct >= 40 ? 'var(--yellow)' : 'var(--red)');
-
-  // Cards de metodologías
   const grid = document.getElementById('metodCards');
   grid.innerHTML = '';
 
-  // Ordenar: mayor pct primero
   const sorted = [...data.resultados].sort((a, b) => b.porcentaje - a.porcentaje);
 
   sorted.forEach((r, i) => {
-    const isWinner = r.metodologia === mejor;
+    const isWinner = r.configuracion === mejor;
     const card = document.createElement('div');
     card.className = `metod-card${isWinner ? ' winner' : ''}`;
     card.style.animationDelay = `${i * 80}ms`;
 
-    const pct = r.porcentaje;
     card.innerHTML = `
       <div class="metod-name">
-        <span class="method-mark">${METOD_MARKS[r.metodologia] ?? 'MT'}</span>
-        ${methodLabel(r.metodologia)}
+        <span class="method-mark">${CONFIG_MARKS[r.configuracion] ?? 'HW'}</span>
+        ${configLabel(r.configuracion)}
         ${isWinner ? '<span class="winner-chip">Mejor ajuste</span>' : ''}
       </div>
-      <div class="progress-track">
-        <div class="progress-fill" data-target="${pct}"></div>
+      <div class="component-mini">
+        <span>${r.componentes?.procesador ?? ''}</span>
+        <span>${r.componentes?.gpu ?? ''}</span>
       </div>
-      <div class="metod-pct">${pct}%</div>
+      <div class="progress-track">
+        <div class="progress-fill" data-target="${r.porcentaje}"></div>
+      </div>
+      <div class="metod-pct">${r.porcentaje}%</div>
     `;
     grid.appendChild(card);
   });
 
-  // Animar barras de progreso con requestAnimationFrame
   requestAnimationFrame(() => {
     document.querySelectorAll('.progress-fill').forEach(bar => {
       const target = bar.dataset.target;
@@ -219,13 +170,12 @@ function renderResults(data, inputs) {
     });
   });
 
-  // Razones del ganador
   const lista = document.getElementById('razonesList');
   lista.innerHTML = '';
   const razones = mejorObj?.razones ?? [];
 
   if (razones.length === 0) {
-    lista.innerHTML = '<li><span class="reason-dot"></span> Ningún criterio coincidió directamente, pero es la opción con mayor compatibilidad relativa.</li>';
+    lista.innerHTML = '<li><span class="reason-dot"></span> Ningún criterio coincidió directamente, pero es la configuración con mayor compatibilidad relativa.</li>';
   } else {
     razones.forEach((r, i) => {
       const li = document.createElement('li');
@@ -235,15 +185,32 @@ function renderResults(data, inputs) {
     });
   }
 
-  renderProcessPanel({ data, mejor, mejorPct, sorted, razones, inputs });
+  renderProcessPanel(data, mejor, mejorPct);
 
   document.getElementById('results').hidden = false;
   document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
-function renderProcessPanel({ data, mejor, mejorPct, sorted, razones, inputs }) {
-  document.getElementById('processIcon').textContent = METOD_MARKS[mejor] ?? 'RUN';
-  document.getElementById('processWinnerName').textContent = methodLabel(mejor);
+function renderComponentSummary(componentes) {
+  const summary = document.getElementById('componentSummary');
+  summary.innerHTML = '';
+
+  [
+    ['Procesador', componentes.procesador],
+    ['RAM', componentes.ram],
+    ['GPU', componentes.gpu],
+    ['Placa base', componentes.placa_base],
+  ].forEach(([label, value]) => {
+    const item = document.createElement('div');
+    item.className = 'component-item';
+    item.innerHTML = `<span>${label}</span><strong>${value ?? 'No disponible'}</strong>`;
+    summary.appendChild(item);
+  });
+}
+
+function renderProcessPanel(data, mejor, mejorPct) {
+  document.getElementById('processIcon').textContent = CONFIG_MARKS[mejor] ?? 'HW';
+  document.getElementById('processWinnerName').textContent = configLabel(mejor);
   document.getElementById('processWinnerPct').textContent = `${mejorPct}% de compatibilidad`;
 
   const trace = document.getElementById('codeTrace');
@@ -251,7 +218,7 @@ function renderProcessPanel({ data, mejor, mejorPct, sorted, razones, inputs }) 
 
   const traceBlocks = Array.isArray(data.traza) && data.traza.length
     ? data.traza
-    : buildFallbackTrace({ mejor, sorted, razones, inputs });
+    : buildFallbackTrace(data, mejor);
 
   traceBlocks.forEach((block, index) => {
     const section = document.createElement('section');
@@ -272,46 +239,21 @@ function renderProcessPanel({ data, mejor, mejorPct, sorted, razones, inputs }) 
   });
 }
 
-function buildFallbackTrace({ mejor, sorted, razones, inputs }) {
-  const facts = buildFactsFromInputs(inputs);
-  const ranking = sorted
-    .map((r, index) => `${index + 1}. ${r.metodologia}-${r.porcentaje}`)
-    .join(', ');
-  const matched = razones.length ? razones.join(', ') : 'sin_match_directo';
-
+function buildFallbackTrace(data, mejor) {
+  const result = data.resultados?.find(r => r.configuracion === mejor);
+  const razones = result?.razones?.join(', ') ?? 'sin_match_directo';
   return [
     {
-      titulo: '1. Entrada y hechos',
-      codigo: `cargar_hechos(${inputs['tamaño']}, ${inputs.requisitos}, ${inputs.cliente}, ${inputs.doc}, ${inputs.entrega}, ${inputs.exp}).\n${facts.map(f => `assertz(hecho(${f})).`).join('\n')}`,
+      titulo: '1. Hechos observados',
+      codigo: Object.values(INPUT_TO_FACT).map(group => Object.values(group)).flat().slice(0, 0).join('\n'),
     },
     {
-      titulo: '2. Compatibilidad',
-      codigo: 'findall(C-P, (peso(Metodologia, C, P), hecho(C)), Matches).\nsumlist(PesosMatch, Suma).\nPorcentaje is round((Suma / Max) * 100).',
-    },
-    {
-      titulo: '3. Selección',
-      codigo: `Ranking = [${ranking}].\nHechosMatch = [${matched}].\nMejor = ${mejor}.`,
+      titulo: '2. Explicación',
+      codigo: `Mejor = ${mejor}.\nHechosMatch = [${razones}].`,
     },
   ];
 }
 
-function buildInputSummary(inputs) {
-  return Object.entries(inputs)
-    .map(([key, value]) => `${FIELD_LABELS[key]}: ${INPUT_LABELS[key]?.[value] ?? value}`)
-    .join('; ');
-}
-
-function buildFactsFromInputs(inputs) {
-  return Object.entries(inputs)
-    .map(([key, value]) => INPUT_TO_FACT[key]?.[value])
-    .filter(Boolean)
-    .map(fact => CRITERIO_ES[fact] ?? fact);
-}
-
-function capitalize(str) {
-  return str.charAt(0).toUpperCase() + str.slice(1);
-}
-
-function methodLabel(str) {
-  return METOD_LABELS[str] ?? capitalize(str);
+function configLabel(str) {
+  return CONFIG_LABELS[str] ?? str.replaceAll('_', ' ');
 }

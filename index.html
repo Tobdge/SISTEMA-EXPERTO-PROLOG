@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sistema Experto — Metodologías de Desarrollo</title>
+  <title>Sistema Experto — Asesor de Hardware</title>
   <link rel="stylesheet" href="style.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -14,8 +14,8 @@
 <header class="header">
   <div class="header-inner">
     <div class="logo">
-      <span class="logo-mark">ED</span>
-      <span class="logo-text">ExpertDev <span class="badge">Prolog</span></span>
+      <span class="logo-mark">HW</span>
+      <span class="logo-text">Hardware Advisor <span class="badge">Prolog</span></span>
     </div>
     <button class="theme-toggle" id="themeToggle" title="Cambiar tema">Oscuro</button>
   </div>
@@ -26,112 +26,120 @@
 
   <!-- HERO -->
   <section class="hero">
-    <h1 class="hero-title">Motor de Inferencia Experto</h1>
+    <h1 class="hero-title">Asesor de Configuración de Hardware</h1>
     <p class="hero-sub">
-      Recomendación de metodología basada en reglas, hechos y pesos de compatibilidad.
+      Recomienda procesador, RAM, GPU y placa base compatibles según presupuesto y uso.
     </p>
   </section>
 
   <!-- FORM CARD -->
   <div class="card form-card">
-    <h2 class="card-title">Parámetros del proyecto</h2>
+    <h2 class="card-title">Necesidades del usuario</h2>
     <form id="expertForm">
 
       <div class="field-grid">
 
-        <!-- Tamaño del equipo -->
+        <!-- Presupuesto -->
         <div class="field">
-          <label class="field-label">Tamaño del equipo</label>
+          <label class="field-label">Presupuesto disponible</label>
           <div class="radio-group">
             <label class="radio-pill">
-              <input type="radio" name="tamaño" value="pequeño" checked />
-              <span>Pequeño</span>
+              <input type="radio" name="presupuesto" value="bajo" />
+              <span>Bajo</span>
             </label>
             <label class="radio-pill">
-              <input type="radio" name="tamaño" value="mediano" />
-              <span>Mediano</span>
+              <input type="radio" name="presupuesto" value="medio" checked />
+              <span>Medio</span>
             </label>
             <label class="radio-pill">
-              <input type="radio" name="tamaño" value="grande" />
-              <span>Grande</span>
+              <input type="radio" name="presupuesto" value="alto" />
+              <span>Alto</span>
             </label>
           </div>
         </div>
 
-        <!-- Requisitos cambiantes -->
+        <!-- Uso principal -->
         <div class="field">
-          <label class="field-label">¿Requisitos cambian frecuentemente?</label>
+          <label class="field-label">Uso principal</label>
           <div class="radio-group">
             <label class="radio-pill">
-              <input type="radio" name="requisitos" value="si" checked />
-              <span>Sí</span>
+              <input type="radio" name="uso" value="oficina" />
+              <span>Oficina</span>
             </label>
             <label class="radio-pill">
-              <input type="radio" name="requisitos" value="no" />
-              <span>No</span>
+              <input type="radio" name="uso" value="gaming" checked />
+              <span>Gaming</span>
+            </label>
+            <label class="radio-pill">
+              <input type="radio" name="uso" value="diseno" />
+              <span>Diseño</span>
             </label>
           </div>
         </div>
 
-        <!-- Cliente activo -->
+        <!-- Resolución -->
         <div class="field">
-          <label class="field-label">¿El cliente participa constantemente?</label>
+          <label class="field-label">Resolución objetivo</label>
           <div class="radio-group">
             <label class="radio-pill">
-              <input type="radio" name="cliente" value="si" checked />
-              <span>Sí</span>
+              <input type="radio" name="resolucion" value="1080p" checked />
+              <span>1080p</span>
             </label>
             <label class="radio-pill">
-              <input type="radio" name="cliente" value="no" />
-              <span>No</span>
+              <input type="radio" name="resolucion" value="1440p" />
+              <span>1440p</span>
+            </label>
+            <label class="radio-pill">
+              <input type="radio" name="resolucion" value="4k" />
+              <span>4K</span>
             </label>
           </div>
         </div>
 
-        <!-- Documentación -->
+        <!-- Multitarea -->
         <div class="field">
-          <label class="field-label">Nivel de documentación requerida</label>
+          <label class="field-label">Nivel de multitarea</label>
           <div class="radio-group">
             <label class="radio-pill">
-              <input type="radio" name="doc" value="baja" checked />
-              <span>Baja</span>
+              <input type="radio" name="multitarea" value="ligera" />
+              <span>Ligera</span>
             </label>
             <label class="radio-pill">
-              <input type="radio" name="doc" value="media" />
+              <input type="radio" name="multitarea" value="media" checked />
               <span>Media</span>
             </label>
             <label class="radio-pill">
-              <input type="radio" name="doc" value="alta" />
+              <input type="radio" name="multitarea" value="alta" />
               <span>Alta</span>
             </label>
           </div>
         </div>
 
-        <!-- Entrega rápida -->
+        <!-- Almacenamiento -->
         <div class="field">
-          <label class="field-label">¿El tiempo de entrega es corto?</label>
+          <label class="field-label">Almacenamiento</label>
           <div class="radio-group">
             <label class="radio-pill">
-              <input type="radio" name="entrega" value="si" checked />
-              <span>Sí</span>
+              <input type="radio" name="almacenamiento" value="basico" />
+              <span>Básico</span>
             </label>
             <label class="radio-pill">
-              <input type="radio" name="entrega" value="no" />
-              <span>No</span>
+              <input type="radio" name="almacenamiento" value="rapido" checked />
+              <span>Rápido</span>
             </label>
           </div>
         </div>
 
-        <!-- Experiencia -->
+        <!-- Actualización -->
         <div class="field">
-          <label class="field-label">¿El equipo tiene experiencia?</label>
+          <label class="field-label">¿Desea poder actualizar componentes después?</label>
           <div class="radio-group">
             <label class="radio-pill">
-              <input type="radio" name="exp" value="si" checked />
+              <input type="radio" name="actualizacion" value="si" checked />
               <span>Sí</span>
             </label>
             <label class="radio-pill">
-              <input type="radio" name="exp" value="no" />
+              <input type="radio" name="actualizacion" value="no" />
               <span>No</span>
             </label>
           </div>
@@ -141,7 +149,7 @@
 
       <button type="submit" class="btn-submit" id="submitBtn">
         <span class="btn-icon" aria-hidden="true"></span>
-        Ejecutar consulta
+        Recomendar hardware
       </button>
 
     </form>
@@ -150,7 +158,7 @@
   <!-- LOADING -->
   <div class="loader-wrap" id="loader" hidden>
     <div class="loader-ring"></div>
-    <p>Ejecutando reglas en Prolog...</p>
+    <p>Evaluando compatibilidad de componentes en Prolog...</p>
   </div>
 
   <!-- RESULTS -->
@@ -158,16 +166,17 @@
 
     <div class="results-layout">
       <div class="results-main">
-        <!-- Mejor metodología -->
+        <!-- Mejor configuración -->
         <div class="card winner-card" id="winnerCard">
-          <div class="winner-badge">Metodología recomendada</div>
+          <div class="winner-badge">Configuración recomendada</div>
           <h2 class="winner-name" id="winnerName">—</h2>
           <div class="winner-pct" id="winnerPct">—</div>
+          <div class="component-summary" id="componentSummary"></div>
         </div>
 
-        <!-- Todas las metodologías -->
+        <!-- Todas las configuraciones -->
         <div class="card">
-          <h2 class="card-title">Compatibilidad por metodología</h2>
+          <h2 class="card-title">Compatibilidad por configuración</h2>
           <div id="metodCards" class="metod-grid"></div>
         </div>
       </div>
@@ -175,7 +184,7 @@
       <!-- Proceso ejecutado -->
       <aside class="card process-card" id="processCard" aria-live="polite">
         <div class="process-kicker">Traza de ejecución</div>
-        <h2 class="process-title">Código ejecutado por el sistema experto</h2>
+        <h2 class="process-title">Código y explicación del sistema experto</h2>
 
         <div class="process-result">
           <span class="process-result-icon" id="processIcon">RUN</span>
@@ -193,7 +202,7 @@
     <div class="card" id="razonesCard">
       <h2 class="card-title">Criterios que activaron la recomendación</h2>
       <p class="razon-intro">
-        El motor de inferencia Prolog evaluó los siguientes criterios que determinaron la recomendación:
+        He determinado esta configuración porque observé los siguientes criterios:
       </p>
       <ul class="razones-list" id="razonesList"></ul>
     </div>
@@ -203,7 +212,7 @@
 </main>
 
 <footer class="footer">
-  Motor de Inferencia · SWI-Prolog + REST JSON · © 2026
+  Asesor de Hardware · SWI-Prolog + REST JSON · © 2026
 </footer>
 
 <script src="app.js"></script>

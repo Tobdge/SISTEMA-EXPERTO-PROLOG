@@ -9,7 +9,7 @@ export PORT
 
 echo ""
 echo "  ╔══════════════════════════════════════════╗"
-echo "  ║   Sistema Experto — Metodologías Dev      ║"
+echo "  ║   Sistema Experto — Asesor Hardware       ║"
 printf "  ║   Motor: SWI-Prolog · Puerto: %-10s ║\n" "$PORT"
 echo "  ╚══════════════════════════════════════════╝"
 echo ""

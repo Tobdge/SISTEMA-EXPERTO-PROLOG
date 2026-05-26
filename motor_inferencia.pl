@@ -12,44 +12,44 @@
 
 :- dynamic hecho/1.
 
-% Llena la memoria de trabajo con los hechos de una consulta.
-cargar_hechos(Tamaño, Req, Cliente, Doc, Entrega, Exp) :-
+% Llena la memoria de trabajo con los hechos de una consulta de hardware.
+cargar_hechos(Presupuesto, Uso, Resolucion, Multitarea, Almacenamiento, Actualizacion) :-
     retractall(hecho(_)),
-    hecho_tamaño(Tamaño,   H1), assertz(hecho(H1)),
-    hecho_requisitos(Req,  H2), assertz(hecho(H2)),
-    hecho_cliente(Cliente, H3), assertz(hecho(H3)),
-    hecho_doc(Doc,         H4), assertz(hecho(H4)),
-    hecho_entrega(Entrega, H5), assertz(hecho(H5)),
-    hecho_exp(Exp,         H6), assertz(hecho(H6)).
+    hecho_presupuesto(Presupuesto,       H1), assertz(hecho(H1)),
+    hecho_uso(Uso,                       H2), assertz(hecho(H2)),
+    hecho_resolucion(Resolucion,         H3), assertz(hecho(H3)),
+    hecho_multitarea(Multitarea,         H4), assertz(hecho(H4)),
+    hecho_almacenamiento(Almacenamiento, H5), assertz(hecho(H5)),
+    hecho_actualizacion(Actualizacion,   H6), assertz(hecho(H6)).
 
-% Calcula el porcentaje de compatibilidad para una metodología.
-compatibilidad(Metodologia, Porcentaje, HechosMatch) :-
-    findall(C-P, (peso(Metodologia, C, P), hecho(C)), Matches),
+% Calcula el porcentaje de compatibilidad para una configuracion.
+compatibilidad(Configuracion, Porcentaje, HechosMatch) :-
+    findall(C-P, (peso(Configuracion, C, P), hecho(C)), Matches),
     pairs_keys(Matches, HechosMatch),
     pairs_values(Matches, PesosMatch),
     sumlist(PesosMatch, Suma),
-    peso_maximo(Metodologia, Max),
+    peso_maximo(Configuracion, Max),
     Porcentaje is round((Suma / Max) * 100).
 
-calcular_entrada(Metodologia, Metodologia-Porcentaje-Razones) :-
-    compatibilidad(Metodologia, Porcentaje, Razones).
+calcular_entrada(Configuracion, Configuracion-Porcentaje-Razones) :-
+    compatibilidad(Configuracion, Porcentaje, Razones).
 
-% Devuelve los resultados en el orden base y la mejor metodología.
-todas_compatibilidades(Tamaño, Req, Cliente, Doc, Entrega, Exp, Resultados, Mejor) :-
-    recomendar(Tamaño, Req, Cliente, Doc, Entrega, Exp, ResultadosOrdenados, Mejor),
-    metodologias(Metodologias),
-    findall(M-P-Rs,
-        (member(M, Metodologias), member(M-P-Rs, ResultadosOrdenados)),
+% Devuelve resultados en el orden base y la mejor configuracion.
+todas_compatibilidades(Presupuesto, Uso, Resolucion, Multitarea, Almacenamiento, Actualizacion, Resultados, Mejor) :-
+    recomendar(Presupuesto, Uso, Resolucion, Multitarea, Almacenamiento, Actualizacion, ResultadosOrdenados, Mejor),
+    configuraciones(Configuraciones),
+    findall(C-P-Rs,
+        (member(C, Configuraciones), member(C-P-Rs, ResultadosOrdenados)),
         Resultados).
 
 % Devuelve resultados ordenados descendentemente por porcentaje.
-recomendar(Tamaño, Req, Cliente, Doc, Entrega, Exp, Resultados, Mejor) :-
-    cargar_hechos(Tamaño, Req, Cliente, Doc, Entrega, Exp),
-    metodologias(Metodologias),
-    maplist(calcular_entrada, Metodologias, Pares),
-    maplist([M-P-Rs, P-M-Rs]>>true, Pares, Invertidos),
+recomendar(Presupuesto, Uso, Resolucion, Multitarea, Almacenamiento, Actualizacion, Resultados, Mejor) :-
+    cargar_hechos(Presupuesto, Uso, Resolucion, Multitarea, Almacenamiento, Actualizacion),
+    configuraciones(Configuraciones),
+    maplist(calcular_entrada, Configuraciones, Pares),
+    maplist([C-P-Rs, P-C-Rs]>>true, Pares, Invertidos),
     msort(Invertidos, SortedAsc),
     reverse(SortedAsc, [MaxP-Mejor-_|_]),
-    maplist([P-M-Rs, M-P-Rs]>>true, SortedAsc, SortedDesc0),
+    maplist([P-C-Rs, C-P-Rs]>>true, SortedAsc, SortedDesc0),
     reverse(SortedDesc0, Resultados),
     _ = MaxP.

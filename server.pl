@@ -9,6 +9,7 @@
 :- use_module(library(http/http_cors)).
 :- use_module(library(http/http_parameters)).
 :- use_module(library(http/http_files)).
+:- use_module(base_conocimiento).
 :- use_module(motor_inferencia).
 :- use_module(explicaciones).
 
@@ -18,29 +19,44 @@
 handle_recomendar(Request) :-
     cors_enable(Request, [methods([get, options])]),
     http_parameters(Request,
-        [ tamaño(   Tamaño,  [atom, default(pequeño)]),
-          requisitos(Req,    [atom, default(si)]),
-          cliente(   Cliente,[atom, default(si)]),
-          doc(       Doc,    [atom, default(media)]),
-          entrega(   Entrega,[atom, default(si)]),
-          exp(       Exp,    [atom, default(si)])
+        [ presupuesto(    Presupuesto,    [atom, default(medio)]),
+          uso(            Uso,            [atom, default(gaming)]),
+          resolucion(     Resolucion,     [atom, default('1080p')]),
+          multitarea(     Multitarea,     [atom, default(media)]),
+          almacenamiento( Almacenamiento, [atom, default(rapido)]),
+          actualizacion(  Actualizacion,  [atom, default(si)])
         ]),
-    recomendar(Tamaño, Req, Cliente, Doc, Entrega, Exp, Resultados, Mejor),
+    recomendar(Presupuesto, Uso, Resolucion, Multitarea, Almacenamiento, Actualizacion, Resultados, Mejor),
     resultados_json(Resultados, ResultadosJSON),
-    traza_json(Tamaño, Req, Cliente, Doc, Entrega, Exp, Resultados, Mejor, TrazaJSON),
+    traza_json(Presupuesto, Uso, Resolucion, Multitarea, Almacenamiento, Actualizacion, Resultados, Mejor, TrazaJSON),
     atom_string(Mejor, MejorStr),
+    componentes_json(Mejor, ComponentesJSON),
     reply_json_dict(_{
         mejor: MejorStr,
+        componentes: ComponentesJSON,
         resultados: ResultadosJSON,
         traza: TrazaJSON
     }).
 
 resultados_json([], []).
-resultados_json([M-P-Rs|T], [JSON|Rest]) :-
-    atom_string(M, MStr),
+resultados_json([C-P-Rs|T], [JSON|Rest]) :-
+    atom_string(C, CStr),
     maplist(atom_string, Rs, RsStr),
-    JSON = _{metodologia: MStr, porcentaje: P, razones: RsStr},
+    componentes_json(C, ComponentesJSON),
+    JSON = _{configuracion: CStr, porcentaje: P, razones: RsStr, componentes: ComponentesJSON},
     resultados_json(T, Rest).
+
+componentes_json(Configuracion, JSON) :-
+    componente(Configuracion, procesador, Procesador),
+    componente(Configuracion, ram, RAM),
+    componente(Configuracion, gpu, GPU),
+    componente(Configuracion, placa_base, PlacaBase),
+    JSON = _{
+        procesador: Procesador,
+        ram: RAM,
+        gpu: GPU,
+        placa_base: PlacaBase
+    }.
 
 handle_static(Request) :-
     http_reply_from_files('.', [], Request).
